@@ -350,7 +350,7 @@ body { background: var(--ds-page); }
 
 .thb-add { display: flex; flex-direction: column; gap: 6px; }
 .thb-add-label { font-size: 12px; color: var(--thb-ink-2); }
-.thb-add-row { display: flex; gap: 8px; align-items: stretch; }
+.thb-add-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 .thb-add-row .thb-input { flex: 1 1 auto; }
 
 .thb-btn {
@@ -618,6 +618,40 @@ body { background: var(--ds-page); }
 /* install row */
 .thb-install { margin-block-end: 12px; }
 .thb-install .thb-btn { width: 100%; }
+
+/* cycle */
+.thb-row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+.thb-row-btns .thb-btn { flex: 1 1 140px; }
+.thb-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.thb-muted { color: var(--thb-ink-3); font-size: 12px; }
+
+/* ramadan 30-day grid */
+.thb-ram-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.thb-ram-day {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 8px 4px 6px; border-radius: 14px; border: 1px solid var(--thb-line);
+    background: #fff; cursor: pointer; font: inherit; color: var(--thb-ink);
+}
+.thb-ram-day.is-on { border-color: var(--thb-rose); background: var(--thb-pink-soft); box-shadow: 0 0 0 2px rgba(212, 101, 140, 0.15); }
+.thb-ram-day.is-full { background: #fff0f6; }
+.thb-ram-n { font-size: 15px; font-weight: 700; line-height: 1.1; }
+.thb-ram-bar { width: 100%; height: 5px; border-radius: 999px; background: var(--thb-pink-line); overflow: hidden; }
+.thb-ram-bar i { display: block; height: 100%; background: var(--thb-rose); border-radius: 999px; }
+.thb-ram-c { font-size: 10.5px; color: var(--thb-ink-3); }
+
+@media (min-width: 560px) {
+    .thb-ram-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+
+/* birthdays */
+.thb-bday { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-block-end: 1px dashed var(--thb-line); }
+.thb-bday:last-of-type { border-block-end: 0; }
+.thb-bday.is-mine { padding-block: 4px 10px; }
+.thb-bday-name { font-weight: 600; }
+.thb-bday-when { color: var(--thb-ink-2); font-size: 13px; margin-inline-start: auto; }
+.thb-bday .thb-del { margin-inline-start: 4px; }
+.thb-add-row .thb-input { min-width: 130px; }
+.thb-add-row .thb-input[type="date"] { max-width: 170px; flex: 1 1 130px; }
 </style>
 <style>html,body{margin:0;background:#fff7fa;overscroll-behavior:none;} #root{min-height:100vh;}</style>
 </head>
@@ -628,7 +662,7 @@ body { background: var(--ds-page); }
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
-  // ../../../skills/platform/files/render/page-kit/kit.js
+  // ../../skills/platform/files/render/page-kit/kit.js
   var import_meta = {};
   var U3 = Object.create;
   var Ld = Object.defineProperty;
@@ -14826,7 +14860,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
   // files-kit:react/jsx-runtime
   var { jsx, jsxs, Fragment: Fragment2 } = hM;
 
-  // ui.tsx
+  // ../../downloads/thabati/src/ui.tsx
   function Bow({ size = 22 }) {
     return /* @__PURE__ */ jsxs("svg", { className: "thb-bow", width: size, height: size * 0.72, viewBox: "0 0 48 34", "aria-hidden": "true", children: [
       /* @__PURE__ */ jsx("path", { d: "M23 17 8.5 5.5C4.4 9.4 4.4 24.6 8.5 28.5Z", fill: "var(--thb-bow-fill)", stroke: "var(--thb-bow-line)", strokeWidth: "1.7", strokeLinejoin: "round" }),
@@ -15042,7 +15076,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // store.ts
+  // ../../downloads/thabati/src/store.ts
   function uid(prefix = "i") {
     return prefix + Math.random().toString(36).slice(2, 8);
   }
@@ -15254,7 +15288,57 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ],
     meals: ""
   };
-  var DEFAULT_ME = { name: "", waterGoal: 8, sleepGoal: 7, pagesGoal: 20 };
+  var DEFAULT_BIRTHDAYS = [];
+  var DEFAULT_CYCLE = { len: 28, periodLen: 5, history: [], symptoms: {} };
+  var CYCLE_SYMPTOMS = ["\u062A\u0642\u0644\u0635\u0627\u062A", "\u0635\u062F\u0627\u0639", "\u062A\u0639\u0628", "\u0627\u0646\u062A\u0641\u0627\u062E", "\u0634\u0647\u064A\u0629 \u0645\u0641\u062A\u0648\u062D\u0629", "\u0623\u0631\u0642", "\u0645\u0632\u0627\u062C \u0645\u062A\u0642\u0644\u0628", "\u0623\u0644\u0645 \u0636\u0647\u0631"];
+  function nextBirthday(date, today = /* @__PURE__ */ new Date()) {
+    if (!date) return null;
+    const b = parseISO(date);
+    if (isNaN(b.getTime())) return null;
+    const today0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let next = new Date(today0.getFullYear(), b.getMonth(), b.getDate());
+    if (next.getTime() < today0.getTime()) next = new Date(today0.getFullYear() + 1, b.getMonth(), b.getDate());
+    const daysTo = Math.round((next.getTime() - today0.getTime()) / 864e5);
+    let age = today0.getFullYear() - b.getFullYear();
+    const had = today0.getMonth() > b.getMonth() || today0.getMonth() === b.getMonth() && today0.getDate() >= b.getDate();
+    if (!had) age -= 1;
+    return { next, daysTo, age, isToday: daysTo === 0 };
+  }
+  function birthdayInfo(birthday, today = /* @__PURE__ */ new Date()) {
+    if (!birthday) return null;
+    const b = parseISO(birthday);
+    if (isNaN(b.getTime())) return null;
+    const today0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let next = new Date(today0.getFullYear(), b.getMonth(), b.getDate());
+    if (next.getTime() < today0.getTime()) next = new Date(today0.getFullYear() + 1, b.getMonth(), b.getDate());
+    const daysTo = Math.round((next.getTime() - today0.getTime()) / 864e5);
+    let age = today0.getFullYear() - b.getFullYear();
+    const hadBirthday = today0.getMonth() > b.getMonth() || today0.getMonth() === b.getMonth() && today0.getDate() >= b.getDate();
+    if (!hadBirthday) age -= 1;
+    return { next, daysTo, age, isToday: daysTo === 0 };
+  }
+  function cycleStatus(c, today = /* @__PURE__ */ new Date()) {
+    const starts = c.history.map((h) => h.start).filter(Boolean).sort();
+    if (starts.length === 0) return null;
+    const last = parseISO(starts[starts.length - 1]);
+    const today0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const diff = Math.floor((today0.getTime() - last.getTime()) / 864e5);
+    const dayOfCycle = diff + 1;
+    const len = c.len > 0 ? c.len : 28;
+    const periodLen = c.periodLen > 0 ? c.periodLen : 5;
+    const next = addDays(last, len);
+    const daysToNext = Math.round((next.getTime() - today0.getTime()) / 864e5);
+    const ovulationDay = len - 14;
+    const onPeriod = dayOfCycle >= 1 && dayOfCycle <= periodLen;
+    const fertile = dayOfCycle >= ovulationDay - 5 && dayOfCycle <= ovulationDay + 1;
+    const late = daysToNext < 0;
+    let phase = "\u0645\u0631\u062D\u0644\u0629 \u0627\u0644\u0644\u064A\u0648\u062A\u064A\u0627\u0644";
+    if (onPeriod) phase = "\u0623\u064A\u0627\u0645 \u0627\u0644\u062F\u0648\u0631\u0629";
+    else if (dayOfCycle === ovulationDay) phase = "\u064A\u0648\u0645 \u0627\u0644\u062A\u0628\u0648\u064A\u0636";
+    else if (fertile) phase = "\u0623\u064A\u0627\u0645 \u0627\u0644\u062E\u0635\u0648\u0628\u0629";
+    return { last, dayOfCycle, next, daysToNext, ovulationDay, onPeriod, fertile, late, phase };
+  }
+  var DEFAULT_ME = { name: "", waterGoal: 8, sleepGoal: 7, pagesGoal: 20, birthday: "2006-01-01" };
   var LS_OK = (() => {
     try {
       const probe = "__thb_probe__";
@@ -15329,7 +15413,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     { emoji: "\u{1F525}", label: "\u0645\u062A\u062D\u0645\u0633\u0629" }
   ];
 
-  // tabs/Habits.tsx
+  // ../../downloads/thabati/src/tabs/Habits.tsx
   function dayPct(store, date) {
     const log = store.day(iso(date));
     const total = 5 + store.habits.length;
@@ -15502,7 +15586,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // tabs/Money.tsx
+  // ../../downloads/thabati/src/tabs/Money.tsx
   function Money({ s }) {
     const today = /* @__PURE__ */ new Date();
     const prefix = monthPrefix(today);
@@ -15766,7 +15850,96 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // tabs/Packs.tsx
+  // ../../downloads/thabati/src/tabs/Cycle.tsx
+  function startToday(s) {
+    const today = iso(/* @__PURE__ */ new Date());
+    s.setCycle((prev) => {
+      const clean = prev.history.filter((h) => h.start !== today);
+      return { ...prev, history: clean.concat([{ start: today }]) };
+    });
+  }
+  function endLast(s) {
+    const today = iso(/* @__PURE__ */ new Date());
+    s.setCycle((prev) => {
+      const list = prev.history.slice();
+      const idx = list.map((h) => h.start).lastIndexOf(list.map((h) => h.start).sort().slice(-1)[0]);
+      if (idx < 0) return prev;
+      list[idx] = { ...list[idx], end: today };
+      return { ...prev, history: list };
+    });
+  }
+  function CycleCard({ s }) {
+    const st2 = cycleStatus(s.cycle);
+    const today = iso(/* @__PURE__ */ new Date());
+    const sym = s.cycle.symptoms[today] || [];
+    return /* @__PURE__ */ jsx(Panel, { title: "\u062F\u0648\u0631\u062A\u064A", emoji: "\u{1F337}", right: st2 ? /* @__PURE__ */ jsx("span", { className: "thb-count-pill", children: st2.phase }) : null, children: st2 ? /* @__PURE__ */ jsxs(Fragment2, { children: [
+      /* @__PURE__ */ jsxs("div", { className: "thb-stats", children: [
+        /* @__PURE__ */ jsx(Stat, { label: st2.late ? "\u0645\u062A\u0623\u062E\u0631\u0629" : "\u0641\u0627\u0636\u0644 \u0644\u0644\u062F\u0648\u0631\u0629", value: st2.late ? num(Math.abs(st2.daysToNext)) + " \u064A\u0648\u0645" : num(st2.daysToNext) + " \u064A\u0648\u0645", tone: st2.late ? "red" : "rose" }),
+        /* @__PURE__ */ jsx(Stat, { label: "\u064A\u0648\u0645 \u0641\u064A \u0627\u0644\u062F\u0648\u0631\u0629", value: num(st2.dayOfCycle) })
+      ] }),
+      /* @__PURE__ */ jsx(Bar, { value: Math.min(st2.dayOfCycle, s.cycle.len), max: s.cycle.len }),
+      /* @__PURE__ */ jsxs("p", { className: "thb-hint", children: [
+        "\u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062C\u0627\u064A\u0629 \u062D\u0648\u0627\u0644\u064A ",
+        shortDate(iso(st2.next)),
+        ". ",
+        st2.onPeriod ? "\u0623\u064A\u0627\u0645 \u0627\u0644\u062F\u0648\u0631\u0629 \u062F\u0644\u0648\u0642\u062A\u064A\u060C \u062E\u062F\u064A \u0628\u0627\u0644\u0643 \u0645\u0646 \u0627\u0644\u062D\u062F\u064A\u062F \u0648\u0627\u0644\u0631\u0627\u062D\u0629." : st2.fertile ? "\u0623\u064A\u0627\u0645 \u0627\u0644\u062E\u0635\u0648\u0628\u0629." : "\u0623\u064A\u0627\u0645 \u0639\u0627\u062F\u064A\u0629."
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "thb-chips", children: CYCLE_SYMPTOMS.map((name) => /* @__PURE__ */ jsx(
+        Chip,
+        {
+          on: sym.includes(name),
+          onClick: () => s.setCycle((prev) => {
+            const list = prev.symptoms[today] || [];
+            const next = list.includes(name) ? list.filter((x) => x !== name) : list.concat([name]);
+            return { ...prev, symptoms: { ...prev.symptoms, [today]: next } };
+          }),
+          children: name
+        },
+        name
+      )) })
+    ] }) : /* @__PURE__ */ jsxs(Fragment2, { children: [
+      /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0633\u062C\u0651\u0644\u064A \u0623\u0648\u0644 \u064A\u0648\u0645 \u0641\u064A \u062F\u0648\u0631\u062A\u0643\u060C \u0648\u0628\u0639\u062F \u0643\u062F\u0647 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u064A\u062D\u0633\u0628\u0644\u0643 \u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u062C\u0627\u064A\u0629 \u0648\u0623\u064A\u0627\u0645 \u0627\u0644\u062A\u0628\u0648\u064A\u0636 \u0644\u0648\u062D\u062F\u0647." }),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "thb-btn is-primary", onClick: () => startToday(s), children: "\u062F\u0648\u0631\u062A\u064A \u0628\u062F\u0623\u062A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629" })
+    ] }) });
+  }
+  function CyclePanel({ s }) {
+    const c = s.cycle;
+    const st2 = cycleStatus(c);
+    const [note, setNote] = useState("");
+    const sorted = c.history.slice().sort((a, b) => a.start < b.start ? 1 : -1);
+    return /* @__PURE__ */ jsxs(Panel, { title: "\u0627\u0644\u062F\u0648\u0631\u0629 \u0627\u0644\u0634\u0647\u0631\u064A\u0629", emoji: "\u{1F337}", sub: "\u0633\u062C\u0651\u0644\u064A \u0628\u062F\u0627\u064A\u0629 \u0643\u0644 \u062F\u0648\u0631\u0629\u060C \u0648\u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u064A\u062D\u0633\u0628 \u0627\u0644\u062C\u0627\u064A\u0629 \u0648\u0627\u0644\u062A\u0628\u0648\u064A\u0636 \u0644\u0648\u062D\u062F\u0647.", children: [
+      /* @__PURE__ */ jsxs("div", { className: "thb-field-grid", children: [
+        /* @__PURE__ */ jsx(NumField, { label: "\u0637\u0648\u0644 \u0627\u0644\u062F\u0648\u0631\u0629", value: c.len, onChange: (n) => s.setCycle((prev) => ({ ...prev, len: n || 28 })), suffix: "\u064A\u0648\u0645", step: 1 }),
+        /* @__PURE__ */ jsx(NumField, { label: "\u0639\u062F\u062F \u0623\u064A\u0627\u0645\u0647\u0627", value: c.periodLen, onChange: (n) => s.setCycle((prev) => ({ ...prev, periodLen: n || 5 })), suffix: "\u064A\u0648\u0645", step: 1 })
+      ] }),
+      st2 ? /* @__PURE__ */ jsxs(Fragment2, { children: [
+        /* @__PURE__ */ jsxs("div", { className: "thb-stats", children: [
+          /* @__PURE__ */ jsx(Stat, { label: "\u0622\u062E\u0631 \u062F\u0648\u0631\u0629", value: shortDate(iso(st2.last)) }),
+          /* @__PURE__ */ jsx(Stat, { label: "\u064A\u0648\u0645 \u0641\u064A \u0627\u0644\u062F\u0648\u0631\u0629", value: num(st2.dayOfCycle) }),
+          /* @__PURE__ */ jsx(Stat, { label: "\u0627\u0644\u062C\u0627\u064A\u0629", value: shortDate(iso(st2.next)) }),
+          /* @__PURE__ */ jsx(Stat, { label: st2.late ? "\u0645\u062A\u0623\u062E\u0631\u0629" : "\u0641\u0627\u0636\u0644", value: num(Math.abs(st2.daysToNext)) + " \u064A\u0648\u0645", tone: st2.late ? "red" : "rose" })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: "thb-row-btns", children: [
+          /* @__PURE__ */ jsx("button", { type: "button", className: "thb-btn is-primary", onClick: () => startToday(s), children: "\u0628\u062F\u0623\u062A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629" }),
+          /* @__PURE__ */ jsx("button", { type: "button", className: "thb-btn is-ghost", onClick: () => endLast(s), children: "\u062E\u0644\u0635\u062A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629" })
+        ] })
+      ] }) : /* @__PURE__ */ jsx("button", { type: "button", className: "thb-btn is-primary", onClick: () => startToday(s), children: "\u062F\u0648\u0631\u062A\u064A \u0628\u062F\u0623\u062A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629" }),
+      sorted.length === 0 ? /* @__PURE__ */ jsx(Empty, { children: "\u0644\u0633\u0647 \u0645\u0641\u064A\u0634 \u062F\u0648\u0631\u0627\u062A \u0645\u0633\u062C\u0644\u0629." }) : /* @__PURE__ */ jsx("ul", { className: "thb-list", children: sorted.map((h) => /* @__PURE__ */ jsxs("li", { className: "thb-row", children: [
+        /* @__PURE__ */ jsx("span", { children: prettyDate(parseISO(h.start)) }),
+        /* @__PURE__ */ jsx("span", { className: "thb-muted", children: h.end ? "\u062E\u0644\u0635\u062A " + shortDate(h.end) : "\u0645\u0641\u062A\u0648\u062D\u0629" }),
+        /* @__PURE__ */ jsx(
+          DelBtn,
+          {
+            label: "\u0627\u0645\u0633\u062D\u064A \u062F\u0648\u0631\u0629 " + shortDate(h.start),
+            onDelete: () => s.setCycle((prev) => ({ ...prev, history: prev.history.filter((x) => x.start !== h.start) }))
+          }
+        )
+      ] }, h.start)) }),
+      /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0627\u0644\u062D\u0633\u0627\u0628 \u062A\u0642\u062F\u064A\u0631\u064A \u0648\u0628\u064A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0627\u0646\u062A\u0638\u0627\u0645 \u062F\u0648\u0631\u062A\u0643. \u0644\u0648 \u0627\u0644\u062F\u0648\u0631\u0629 \u0645\u062A\u0623\u062E\u0631\u0629 \u0623\u0643\u062A\u0631 \u0645\u0646 \u0623\u0633\u0628\u0648\u0639\u060C \u0627\u0644\u0623\u062D\u0633\u0646 \u062A\u0633\u0623\u0644\u064A \u062F\u0643\u062A\u0648\u0631\u0629." })
+    ] });
+  }
+
+  // ../../downloads/thabati/src/tabs/Packs.tsx
   var WIRD_ITEMS = [
     "\u0648\u0631\u062F \u0627\u0644\u0642\u0631\u0622\u0646",
     "\u0623\u0630\u0643\u0627\u0631 \u0627\u0644\u0635\u0628\u0627\u062D",
@@ -15967,6 +16140,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     const weights = h.weights.slice(-10).map((w) => w.kg);
     const last = h.weights.length ? h.weights[h.weights.length - 1].kg : 0;
     return /* @__PURE__ */ jsxs("div", { className: "thb-stack", children: [
+      /* @__PURE__ */ jsx(CyclePanel, { s }),
       /* @__PURE__ */ jsxs(Panel, { title: "\u062A\u062D\u062F\u064A 90 \u064A\u0648\u0645", emoji: "\u{1F3C3}\u200D\u2640\uFE0F", sub: "\u062D\u062F\u062F\u064A \u064A\u0648\u0645 \u0627\u0644\u0628\u062F\u0627\u064A\u0629 \u0648\u0627\u0644\u062A\u062D\u062F\u064A \u0647\u064A\u0639\u062F \u0645\u0639\u0627\u0643 \u0644\u0648\u062D\u062F\u0647.", children: [
         /* @__PURE__ */ jsxs("label", { className: "thb-num", children: [
           /* @__PURE__ */ jsx("span", { className: "thb-num-label", children: "\u064A\u0648\u0645 \u0627\u0644\u0628\u062F\u0627\u064A\u0629" }),
@@ -16114,6 +16288,18 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
       /* @__PURE__ */ jsxs(Panel, { title: "\u0638\u0628\u0637\u064A \u062D\u0633\u0627\u0628\u0643", emoji: "\u{1F338}", children: [
         /* @__PURE__ */ jsx(InstallRow, {}),
         /* @__PURE__ */ jsx(TextRow, { label: "\u0627\u0633\u0645\u0643", value: s.me.name, onChange: (v) => s.setMe((prev) => ({ ...prev, name: v })), placeholder: "\u0627\u0633\u0645\u0643 \u0627\u0644\u0644\u064A \u064A\u0638\u0647\u0631\u0644\u0643 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629" }),
+        /* @__PURE__ */ jsxs("label", { className: "thb-num", children: [
+          /* @__PURE__ */ jsx("span", { className: "thb-num-label", children: "\u0639\u064A\u062F \u0645\u064A\u0644\u0627\u062F\u0643" }),
+          /* @__PURE__ */ jsx(
+            "input",
+            {
+              className: "thb-input",
+              type: "date",
+              value: s.me.birthday || "",
+              onChange: (e6) => s.setMe((prev) => ({ ...prev, birthday: e6.target.value }))
+            }
+          )
+        ] }),
         /* @__PURE__ */ jsxs("div", { className: "thb-field-grid", children: [
           /* @__PURE__ */ jsx(NumField, { label: "\u0647\u062F\u0641 \u0627\u0644\u0645\u064A\u0629", value: s.me.waterGoal, onChange: (n) => s.setMe((prev) => ({ ...prev, waterGoal: n })), suffix: "\u0643\u0648\u0628\u0627\u064A\u0629" }),
           /* @__PURE__ */ jsx(NumField, { label: "\u0647\u062F\u0641 \u0627\u0644\u0646\u0648\u0645", value: s.me.sleepGoal, onChange: (n) => s.setMe((prev) => ({ ...prev, sleepGoal: n })), suffix: "\u0633\u0627\u0639\u0629", step: 0.5 }),
@@ -16176,7 +16362,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // tabs/Ramadan.tsx
+  // ../../downloads/thabati/src/tabs/Ramadan.tsx
   var ITEMS = [
     { bit: 0, label: "\u0635\u064A\u0627\u0645", short: "\u0635\u064A\u0627\u0645" },
     { bit: 1, label: "\u0627\u0644\u0641\u062C\u0631", short: "\u0627\u0644\u0641\u062C\u0631" },
@@ -16234,6 +16420,34 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
           }
         )
       ] }),
+      /* @__PURE__ */ jsxs(Panel, { title: "\u062B\u0644\u0627\u062B\u064A\u0646 \u064A\u0648\u0645", emoji: "\u{1F4D6}", sub: "\u0643\u0644 \u064A\u0648\u0645 \u0641\u064A \u0645\u0631\u0628\u0639 \u0644\u0648\u062D\u062F\u0647. \u062F\u0648\u0633\u064A \u0639\u0644\u0649 \u0627\u0644\u064A\u0648\u0645 \u062A\u0634\u0648\u0641\u064A \u0639\u0644\u0627\u0645\u0627\u062A\u0647 \u062A\u062D\u062A.", children: [
+        /* @__PURE__ */ jsx("div", { className: "thb-ram-grid", children: Array.from({ length: 30 }, (_, idx) => idx + 1).map((n) => {
+          const mask2 = r.d[String(n)] || 0;
+          let count = 0;
+          for (const it of ITEMS) if (mask2 & 1 << it.bit) count++;
+          const percent = Math.round(count / ITEMS.length * 100);
+          return /* @__PURE__ */ jsxs(
+            "button",
+            {
+              type: "button",
+              className: "thb-ram-day" + (n === day ? " is-on" : "") + (count === ITEMS.length ? " is-full" : ""),
+              "aria-pressed": n === day,
+              onClick: () => setDay(n),
+              children: [
+                /* @__PURE__ */ jsx("span", { className: "thb-ram-n", children: n }),
+                /* @__PURE__ */ jsx("span", { className: "thb-ram-bar", children: /* @__PURE__ */ jsx("i", { style: { width: percent + "%" } }) }),
+                /* @__PURE__ */ jsxs("span", { className: "thb-ram-c", children: [
+                  num(count),
+                  " \u0645\u0646 ",
+                  num(ITEMS.length)
+                ] })
+              ]
+            },
+            n
+          );
+        }) }),
+        /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0627\u0644\u0645\u0631\u0628\u0639 \u0627\u0644\u0645\u0644\u0648\u0651\u0646 \u0647\u0648 \u0627\u0644\u064A\u0648\u0645 \u0627\u0644\u0644\u064A \u0628\u062A\u0639\u062F\u0651\u0644\u064A \u0641\u064A\u0647. \u0627\u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u0648\u0631\u062F\u064A \u0628\u064A\u0648\u0631\u064A\u0643\u064A \u0643\u0645 \u062D\u0627\u062C\u0629 \u062E\u0644\u0651\u0635\u062A\u064A\u0647\u0627 \u0641\u064A \u0627\u0644\u064A\u0648\u0645." })
+      ] }),
       /* @__PURE__ */ jsxs(
         Panel,
         {
@@ -16271,41 +16485,6 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
           ]
         }
       ),
-      /* @__PURE__ */ jsxs(Panel, { title: "\u062C\u062F\u0648\u0644 \u0627\u0644\u062B\u0644\u0627\u062B\u064A\u0646 \u064A\u0648\u0645", emoji: "\u{1F4D6}", sub: "\u0627\u0633\u062D\u0628\u064A \u0627\u0644\u062C\u062F\u0648\u0644 \u0628\u0627\u0644\u0639\u0631\u0636 \u062A\u0634\u0648\u0641\u064A \u0643\u0644 \u0627\u0644\u0623\u0639\u0645\u062F\u0629.", children: [
-        /* @__PURE__ */ jsx("div", { className: "thb-grid-scroll", children: /* @__PURE__ */ jsxs("table", { className: "thb-grid is-ramadan", children: [
-          /* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", { children: [
-            /* @__PURE__ */ jsx("th", { className: "thb-grid-name", children: "\u0627\u0644\u062D\u0627\u062C\u0629" }),
-            Array.from({ length: 30 }, (_, idx) => idx + 1).map((n) => /* @__PURE__ */ jsx("th", { className: "thb-grid-day" + (n === day ? " is-today" : ""), children: n }, n)),
-            /* @__PURE__ */ jsx("th", { className: "thb-grid-total", children: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639" })
-          ] }) }),
-          /* @__PURE__ */ jsx("tbody", { children: ITEMS.map((i) => {
-            let count = 0;
-            for (let n = 1; n <= 30; n++) if (dayHas(n, i.bit)) count++;
-            return /* @__PURE__ */ jsxs("tr", { children: [
-              /* @__PURE__ */ jsx("th", { className: "thb-grid-name", scope: "row", children: i.label }),
-              Array.from({ length: 30 }, (_, idx) => idx + 1).map((n) => /* @__PURE__ */ jsx("td", { children: /* @__PURE__ */ jsx(
-                "button",
-                {
-                  type: "button",
-                  className: "thb-cell" + (dayHas(n, i.bit) ? " is-on" : ""),
-                  "aria-label": i.label + " \u064A\u0648\u0645 " + n,
-                  "aria-pressed": dayHas(n, i.bit),
-                  onClick: () => s.setRamadan((prev) => ({
-                    ...prev,
-                    d: { ...prev.d, [String(n)]: (prev.d[String(n)] || 0) ^ 1 << i.bit }
-                  })),
-                  children: dayHas(n, i.bit) ? "\u2713" : ""
-                }
-              ) }, n)),
-              /* @__PURE__ */ jsxs("td", { className: "thb-grid-total", children: [
-                num(count),
-                " / 30"
-              ] })
-            ] }, i.bit);
-          }) })
-        ] }) }),
-        /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0627\u0633\u062D\u0628\u064A \u0627\u0644\u062C\u062F\u0648\u0644 \u0628\u0627\u0644\u0639\u0631\u0636. \u062F\u0648\u0633\u064A \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0628\u0639 \u0639\u0634\u0627\u0646 \u062A\u062D\u0637\u064A \u0639\u0644\u0627\u0645\u0629\u060C \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0628\u064A\u062A\u062D\u062F\u062B \u0644\u0648\u062D\u062F\u0647." })
-      ] }),
       pages === 0 ? /* @__PURE__ */ jsx(Empty, { children: "\u0627\u0628\u062F\u0626\u064A \u062A\u0633\u062C\u0644\u064A \u0635\u0641\u062D\u0627\u062A\u0643\u060C \u0648\u0627\u0644\u062E\u062A\u0645\u0629 \u0647\u062A\u062A\u062D\u0633\u0628 \u0644\u0648\u062D\u062F\u0647\u0627." }) : /* @__PURE__ */ jsxs(Panel, { title: "\u062E\u062A\u0645\u0629 \u0627\u0644\u0642\u0631\u0622\u0646", emoji: "\u2728", children: [
         /* @__PURE__ */ jsxs("div", { className: "thb-stats", children: [
           /* @__PURE__ */ jsx(Stat, { label: "\u0642\u0631\u0623\u062A\u064A", value: num(pages) + " \u0635\u0641\u062D\u0629" }),
@@ -16321,7 +16500,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // tabs/Tasks.tsx
+  // ../../downloads/thabati/src/tabs/Tasks.tsx
   function Tasks({ s }) {
     const [weekOffset, setWeekOffset] = useState(0);
     const [day, setDay] = useState(((/* @__PURE__ */ new Date()).getDay() + 1) % 7);
@@ -16439,7 +16618,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // tabs/Today.tsx
+  // ../../downloads/thabati/src/tabs/Today.tsx
   function Today({ s }) {
     const today = /* @__PURE__ */ new Date();
     const key = iso(today);
@@ -16466,6 +16645,10 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
       s.setTasks((prev) => ({ ...prev, items: prev.items.map((t) => t.id === id2 ? { ...t, done: !t.done } : t) }));
     };
     const water = log.w || 0;
+    const bday = birthdayInfo(s.me.birthday, today);
+    const [bName, setBName] = react_default.useState("");
+    const [bDate, setBDate] = react_default.useState("");
+    const others = s.birthdays.slice().map((b) => ({ b, info: nextBirthday(b.date, today) })).sort((a, z3) => (a.info ? a.info.daysTo : 999) - (z3.info ? z3.info.daysTo : 999)).map((x) => x.b);
     return /* @__PURE__ */ jsxs("div", { className: "thb-stack", children: [
       /* @__PURE__ */ jsx(Panel, { children: /* @__PURE__ */ jsxs("div", { className: "thb-hero", children: [
         /* @__PURE__ */ jsx(Ring, { percent, caption: "\u0645\u0646 \u064A\u0648\u0645\u0643" }),
@@ -16550,6 +16733,43 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
         ] }),
         /* @__PURE__ */ jsx(NumField, { label: "\u0646\u0648\u0645\u062A \u0643\u0627\u0645 \u0633\u0627\u0639\u0629\u061F", value: log.s || 0, onChange: (n) => s.patchDay(key, { s: n }), suffix: "\u0633\u0627\u0639\u0629", step: 0.5 })
       ] }),
+      /* @__PURE__ */ jsxs(Panel, { title: "\u0623\u0639\u064A\u0627\u062F \u0627\u0644\u0645\u064A\u0644\u0627\u062F", emoji: "\u{1F382}", right: bday ? /* @__PURE__ */ jsxs("span", { className: "thb-count-pill", children: [
+        num(bday.age),
+        " \u0633\u0646\u0629"
+      ] }) : null, children: [
+        /* @__PURE__ */ jsxs("div", { className: "thb-bday is-mine", children: [
+          /* @__PURE__ */ jsx("span", { className: "thb-bday-name", children: "\u0639\u064A\u062F \u0645\u064A\u0644\u0627\u062F\u064A" }),
+          /* @__PURE__ */ jsx("span", { className: "thb-bday-when", children: bday ? bday.isToday ? "\u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629! \u0643\u0644 \u0633\u0646\u0629 \u0648\u0627\u0646\u062A\u064A \u0637\u064A\u0628\u0629" : shortDate(iso(bday.next)) + " \xB7 \u0641\u0627\u0636\u0644 " + num(bday.daysTo) + " \u064A\u0648\u0645" : "\u0645\u062D\u062F\u062F\u0634" })
+        ] }),
+        others.length > 0 ? /* @__PURE__ */ jsx("ul", { className: "thb-list", children: others.map((b) => {
+          const info = nextBirthday(b.date, today);
+          return /* @__PURE__ */ jsxs("li", { className: "thb-bday", children: [
+            /* @__PURE__ */ jsx("span", { className: "thb-bday-name", children: b.name }),
+            /* @__PURE__ */ jsx("span", { className: "thb-bday-when", children: info ? info.isToday ? "\u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629 \u{1F389}" : shortDate(iso(info.next)) + " \xB7 \u0641\u0627\u0636\u0644 " + num(info.daysTo) + " \u064A\u0648\u0645" : shortDate(b.date) }),
+            /* @__PURE__ */ jsx(DelBtn, { label: "\u0627\u0645\u0633\u062D\u064A \u0639\u064A\u062F \u0645\u064A\u0644\u0627\u062F " + b.name, onDelete: () => s.setBirthdays((prev) => prev.filter((x) => x.id !== b.id)) })
+          ] }, b.id);
+        }) }) : /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0636\u064A\u0641\u064A \u0623\u0639\u064A\u0627\u062F \u0645\u064A\u0644\u0627\u062F \u0627\u0644\u0646\u0627\u0633 \u0627\u0644\u0644\u064A \u0639\u0627\u064A\u0632\u0629 \u062A\u0641\u062A\u0643\u0631\u064A\u0647\u0645\u060C \u0648\u0647\u0646\u062D\u0633\u0628\u0644\u0643 \u0641\u0627\u0636\u0644 \u0643\u0627\u0645 \u064A\u0648\u0645 \u0644\u0643\u0644 \u0648\u0627\u062D\u062F." }),
+        /* @__PURE__ */ jsxs("div", { className: "thb-add-row", children: [
+          /* @__PURE__ */ jsx("input", { className: "thb-input", placeholder: "\u0627\u0633\u0645 \u0627\u0644\u0634\u062E\u0635", value: bName, onChange: (e6) => setBName(e6.target.value) }),
+          /* @__PURE__ */ jsx("input", { className: "thb-input", type: "date", value: bDate, onChange: (e6) => setBDate(e6.target.value) }),
+          /* @__PURE__ */ jsx(
+            "button",
+            {
+              type: "button",
+              className: "thb-btn is-primary",
+              onClick: () => {
+                const name = bName.trim();
+                if (!name || !bDate) return;
+                s.setBirthdays((prev) => prev.concat([{ id: uid("b"), name, date: bDate }]));
+                setBName("");
+                setBDate("");
+              },
+              children: "\u0636\u064A\u0641\u064A"
+            }
+          )
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx(CycleCard, { s }),
       ramadanIn !== null && ramadanIn >= 0 && ramadanIn < 120 ? /* @__PURE__ */ jsxs(Panel, { title: "\u062A\u0630\u0643\u064A\u0631 \u0631\u0645\u0636\u0627\u0646", emoji: "\u{1F319}", children: [
         /* @__PURE__ */ jsx("p", { className: "thb-big-line", children: ramadanIn === 0 ? "\u0631\u0645\u0636\u0627\u0646 \u0628\u062F\u0623 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629\u060C \u0643\u0644 \u0633\u0646\u0629 \u0648\u0627\u0646\u062A\u064A \u0637\u064A\u0628\u0629" : "\u0641\u0627\u0636\u0644 " + num(ramadanIn) + " \u064A\u0648\u0645 \u0639\u0644\u0649 \u0631\u0645\u0636\u0627\u0646" }),
         /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0627\u0644\u0639\u062F\u062F \u0645\u062D\u0633\u0648\u0628 \u0645\u0646 \u062A\u0642\u0648\u064A\u0645 \u0623\u0645 \u0627\u0644\u0642\u0631\u0649 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643\u060C \u0648\u0645\u0645\u0643\u0646 \u064A\u0641\u0631\u0642 \u064A\u0648\u0645 \u062D\u0633\u0628 \u0627\u0644\u0631\u0624\u064A\u0629 \u0641\u064A \u0628\u0644\u062F\u0643." })
@@ -16566,7 +16786,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // App.tsx
+  // ../../downloads/thabati/src/App.tsx
   var TABS = [
     { id: "today", label: "\u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629" },
     { id: "habits", label: "\u0627\u0644\u0639\u0627\u062F\u0627\u062A" },
@@ -16596,6 +16816,8 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     const [home, setHome, savedHome] = useStored("thb1.home", DEFAULT_HOME);
     const [study, setStudy, savedStudy] = useStored("thb1.study", DEFAULT_STUDY);
     const [health, setHealth, savedHealth] = useStored("thb1.health", DEFAULT_HEALTH);
+    const [cycle, setCycle, savedCycle] = useStored("thb1.cycle", DEFAULT_CYCLE);
+    const [birthdays, setBirthdays, savedBirthdays] = useStored("thb1.bdays", DEFAULT_BIRTHDAYS);
     const today = /* @__PURE__ */ new Date();
     const todayLog = days[iso(today)] || {};
     const store = {
@@ -16609,6 +16831,8 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
       home,
       study,
       health,
+      cycle,
+      birthdays,
       setMe,
       setHabits,
       setDays,
@@ -16619,6 +16843,8 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
       setHome,
       setStudy,
       setHealth,
+      setCycle,
+      setBirthdays,
       day: (d) => days[d] || {},
       patchDay: (d, patch) => setDays((prev) => ({ ...prev, [d]: { ...prev[d] || {}, ...patch } })),
       saved: { ready: savedDays.ready, message: savedDays.message }
@@ -16671,7 +16897,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] }) });
   }
 
-  // ../../../tmp/sa/entry.tsx
+  // entry.tsx
   window.instinctFile = {
     initialRoute: "/",
     route() {
