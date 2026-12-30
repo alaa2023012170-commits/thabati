@@ -614,6 +614,10 @@ body { background: var(--ds-page); }
 .thb-packs-label { margin: 0; font-size: 12px; color: var(--thb-ink-3); }
 
 .thb-bow { display: block; }
+
+/* install row */
+.thb-install { margin-block-end: 12px; }
+.thb-install .thb-btn { width: 100%; }
 </style>
 <style>html,body{margin:0;background:#fff7fa;overscroll-behavior:none;} #root{min-height:100vh;}</style>
 </head>
@@ -624,7 +628,7 @@ body { background: var(--ds-page); }
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
-  // ../../skills/platform/files/render/page-kit/kit.js
+  // ../../../skills/platform/files/render/page-kit/kit.js
   var import_meta = {};
   var U3 = Object.create;
   var Ld = Object.defineProperty;
@@ -14822,7 +14826,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
   // files-kit:react/jsx-runtime
   var { jsx, jsxs, Fragment: Fragment2 } = hM;
 
-  // ../../downloads/thabati/src/ui.tsx
+  // ui.tsx
   function Bow({ size = 22 }) {
     return /* @__PURE__ */ jsxs("svg", { className: "thb-bow", width: size, height: size * 0.72, viewBox: "0 0 48 34", "aria-hidden": "true", children: [
       /* @__PURE__ */ jsx("path", { d: "M23 17 8.5 5.5C4.4 9.4 4.4 24.6 8.5 28.5Z", fill: "var(--thb-bow-fill)", stroke: "var(--thb-bow-line)", strokeWidth: "1.7", strokeLinejoin: "round" }),
@@ -15038,7 +15042,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // ../../downloads/thabati/src/store.ts
+  // store.ts
   function uid(prefix = "i") {
     return prefix + Math.random().toString(36).slice(2, 8);
   }
@@ -15325,7 +15329,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     { emoji: "\u{1F525}", label: "\u0645\u062A\u062D\u0645\u0633\u0629" }
   ];
 
-  // ../../downloads/thabati/src/tabs/Habits.tsx
+  // tabs/Habits.tsx
   function dayPct(store, date) {
     const log = store.day(iso(date));
     const total = 5 + store.habits.length;
@@ -15498,7 +15502,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // ../../downloads/thabati/src/tabs/Money.tsx
+  // tabs/Money.tsx
   function Money({ s }) {
     const today = /* @__PURE__ */ new Date();
     const prefix = monthPrefix(today);
@@ -15762,7 +15766,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // ../../downloads/thabati/src/tabs/Packs.tsx
+  // tabs/Packs.tsx
   var WIRD_ITEMS = [
     "\u0648\u0631\u062F \u0627\u0644\u0642\u0631\u0622\u0646",
     "\u0623\u0630\u0643\u0627\u0631 \u0627\u0644\u0635\u0628\u0627\u062D",
@@ -16040,6 +16044,38 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
       ) })
     ] });
   }
+  function InstallRow() {
+    const [prompt, setPrompt] = react_default.useState(null);
+    const [done, setDone] = react_default.useState(false);
+    react_default.useEffect(() => {
+      const onPrompt = (e6) => {
+        e6.preventDefault();
+        setPrompt(e6);
+      };
+      const onInstalled = () => {
+        setDone(true);
+        setPrompt(null);
+      };
+      window.addEventListener("beforeinstallprompt", onPrompt);
+      window.addEventListener("appinstalled", onInstalled);
+      return () => {
+        window.removeEventListener("beforeinstallprompt", onPrompt);
+        window.removeEventListener("appinstalled", onInstalled);
+      };
+    }, []);
+    const install = async () => {
+      if (!prompt) return;
+      try {
+        prompt.prompt();
+        const choice = await prompt.userChoice;
+        if (choice && choice.outcome === "accepted") setDone(true);
+      } catch (e6) {
+      }
+      setPrompt(null);
+    };
+    if (done) return /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u062A\u062B\u0628\u062A \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\u060C \u062F\u0648\u0651\u0631\u064A \u0639\u0644\u0649 \u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u0641\u064A\u0648\u0646\u0643\u0629 \u0627\u0644\u0648\u0631\u062F\u064A\u0629." });
+    return /* @__PURE__ */ jsx("div", { className: "thb-install", children: prompt ? /* @__PURE__ */ jsx("button", { type: "button", className: "thb-btn is-primary", onClick: install, children: "\u062B\u0628\u0651\u062A\u064A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }) : /* @__PURE__ */ jsx("p", { className: "thb-hint", children: "\u0639\u0627\u064A\u0632\u0629 \u0623\u064A\u0642\u0648\u0646\u0629 \u0632\u064A \u0623\u064A \u062A\u0637\u0628\u064A\u0642\u061F \u0627\u0641\u062A\u062D\u064A \u0627\u0644\u0644\u064A\u0646\u0643 \u0641\u064A Chrome\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0645\u0646 \u22EE (\u0627\u0644\u062A\u0644\u0627\u062A \u0646\u0642\u0637) \u0627\u062E\u062A\u0627\u0631\u064A Install app \u0623\u0648 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB. \u0647\u062A\u0644\u0627\u0642\u064A \u0623\u064A\u0642\u0648\u0646\u0629 \u0627\u0644\u0641\u064A\u0648\u0646\u0643\u0629 \u0627\u0644\u0648\u0631\u062F\u064A\u0629 \u0639\u0644\u0649 \u0634\u0627\u0634\u062A\u0643\u060C \u0648\u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0628\u064A\u0634\u062A\u063A\u0644 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A." }) });
+  }
   function Settings({ s }) {
     const [restore, setRestore] = useState("");
     const [msg, setMsg] = useState("");
@@ -16076,6 +16112,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     };
     return /* @__PURE__ */ jsxs("div", { className: "thb-stack", children: [
       /* @__PURE__ */ jsxs(Panel, { title: "\u0638\u0628\u0637\u064A \u062D\u0633\u0627\u0628\u0643", emoji: "\u{1F338}", children: [
+        /* @__PURE__ */ jsx(InstallRow, {}),
         /* @__PURE__ */ jsx(TextRow, { label: "\u0627\u0633\u0645\u0643", value: s.me.name, onChange: (v) => s.setMe((prev) => ({ ...prev, name: v })), placeholder: "\u0627\u0633\u0645\u0643 \u0627\u0644\u0644\u064A \u064A\u0638\u0647\u0631\u0644\u0643 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629" }),
         /* @__PURE__ */ jsxs("div", { className: "thb-field-grid", children: [
           /* @__PURE__ */ jsx(NumField, { label: "\u0647\u062F\u0641 \u0627\u0644\u0645\u064A\u0629", value: s.me.waterGoal, onChange: (n) => s.setMe((prev) => ({ ...prev, waterGoal: n })), suffix: "\u0643\u0648\u0628\u0627\u064A\u0629" }),
@@ -16139,7 +16176,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // ../../downloads/thabati/src/tabs/Ramadan.tsx
+  // tabs/Ramadan.tsx
   var ITEMS = [
     { bit: 0, label: "\u0635\u064A\u0627\u0645", short: "\u0635\u064A\u0627\u0645" },
     { bit: 1, label: "\u0627\u0644\u0641\u062C\u0631", short: "\u0627\u0644\u0641\u062C\u0631" },
@@ -16284,7 +16321,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // ../../downloads/thabati/src/tabs/Tasks.tsx
+  // tabs/Tasks.tsx
   function Tasks({ s }) {
     const [weekOffset, setWeekOffset] = useState(0);
     const [day, setDay] = useState(((/* @__PURE__ */ new Date()).getDay() + 1) % 7);
@@ -16402,7 +16439,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // ../../downloads/thabati/src/tabs/Today.tsx
+  // tabs/Today.tsx
   function Today({ s }) {
     const today = /* @__PURE__ */ new Date();
     const key = iso(today);
@@ -16529,7 +16566,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] });
   }
 
-  // ../../downloads/thabati/src/App.tsx
+  // App.tsx
   var TABS = [
     { id: "today", label: "\u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629" },
     { id: "habits", label: "\u0627\u0644\u0639\u0627\u062F\u0627\u062A" },
@@ -16634,7 +16671,7 @@ ${String(e6)}`), new Response(r, { status: 500, headers: { "Content-Type": "text
     ] }) });
   }
 
-  // entry.tsx
+  // ../../../tmp/sa/entry.tsx
   window.instinctFile = {
     initialRoute: "/",
     route() {
